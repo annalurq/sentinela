@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<div class="container">
+<h2>Atendimento</h2>
+
+<input id="nome" placeholder="Nome">
+<input id="cpf" placeholder="CPF">
+
+<select name="tipo" id="">
+    <option>Convenio</option>
+    <option>Particular</option>
+</select>
+
+<input type="file" id="foto">
+<button onclick="cadastrar()">Cadastrar</button>
+</div>
+
+<script>
+    function cadastrar(){
+        fetch("http://localhost:3000/atendimento",{
+            method: "POST",
+            headers:{"Content-Type":"application/json"},
+            body: JSON.stringify({
+                nome: nome.value,
+                cpf: cpf.value,
+                tipo: tipo.value
+
+            })
+        });
+        alert("Paciente enviado para a triagem");
+    }
+</script>
+</body>
+</html>
